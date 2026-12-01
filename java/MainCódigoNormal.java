@@ -1,4 +1,4 @@
-package ENT_Codigo;
+ya he cambiado el codigo:package ENT_Codigo;
 
 //MAIN CÓDIGO NORMAL
 import java.io.BufferedReader;
@@ -12,8 +12,8 @@ public class MainCódigoNormal {
 		int total = 0;
 		float saldo = 0;
 		String usuario = ("");
-		String contraseña = ("");
-		Padel c1 = new Padel(usuario, contraseña, saldo);
+		String contrasena = ("");//Cambiamos contraseña por contrasena para evitar errores 01-12-26
+		Padel cuentaPadel = new Padel(usuario, contrasena, saldo);//Cambiamos c1 por cuentaPadel 01-12-26 y Cambiamos contraseña por contrasena para evitar errores 01-12-26
 		boolean control = false;
 
 		do {
@@ -53,14 +53,14 @@ public class MainCódigoNormal {
 				do {
 					try {
 						System.out.println("Introduce La Contraseña:");
-						contraseña = entrada.readLine();
+						contrasena = entrada.readLine();//Cambiamos contraseña por contrasena para evitar errores 01-12-26
 						control = true;
 					} catch (NumberFormatException e) {
 						System.out.println("Opción No Valida");
 						control = false;
 					}
 				} while (!control);
-				c1.setContraseña(contraseña);
+				c1.setContrasena(contrasena);//Cambiamos contraseña por contrasena para evitar errores 01-12-26
 				do {
 					try {
 						System.out.println("Introduce el saldo Actual(+20 Por Registro):");

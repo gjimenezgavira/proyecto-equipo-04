@@ -7,20 +7,20 @@ package ENT_Codigo;
  */
 public class Padel {
 	private String usuario;
-	private String contraseña;
+	private String contrasena;//Cambiamos contraseña por contrasena para evitar errores 01-12-26
 	private float saldo;
 	private int total;
 
 	public Padel() {
 		this.usuario = ("");
-		this.contraseña = ("");
+		this.contrasena = ("");//Cambiamos contraseña por contrasena para evitar errores 01-12-26
 		this.saldo = 0;
 		this.total = 0;
 	}
 
-	public Padel(String usuario, String contraseña, float saldo) {
+	public Padel(String usuario, String contrasena, float saldo) {//Cambiamos contraseña por contrasena para evitar errores 01-12-26
 		this.usuario = usuario;
-		this.contraseña = contraseña;
+		this.contrasena = contrasena;//Cambiamos contraseña por contrasena para evitar errores 01-12-26
 		this.saldo = saldo + 20;
 	}
 
@@ -40,12 +40,12 @@ public class Padel {
 		this.usuario = usuario;
 	}
 
-	public String getContraseña() {
-		return contraseña;
+	public String getContrasena() {//Cambiamos contraseña por contrasena para evitar errores 01-12-26
+		return contrasena;//Cambiamos contraseña por contrasena para evitar errores 01-12-26
 	}
 
-	public void setContraseña(String contraseña) {
-		this.contraseña = contraseña;
+	public void setContrasena(String contrasena) {//Cambiamos contraseña por contrasena para evitar errores 01-12-26
+		this.contrasena = contrasena;//Cambiamos contraseña por contrasena para evitar errores 01-12-26
 	}
 
 	public float getSaldo() {
