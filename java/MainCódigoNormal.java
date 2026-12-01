@@ -13,7 +13,7 @@ public class MainCódigoNormal {
 		float saldo = 0;
 		String usuario = ("");
 		String contrasena = ("");//Cambiamos contraseña por contrasena para evitar errores 01-12-26
-		Padel cuentaPadel = new Padel(usuario, contrasena, saldo);//Cambiamos c1 por cuentaPadel 01-12-26 y Cambiamos contraseña por contrasena para evitar errores 01-12-26
+		Padel cuentaPadel = new Padel(usuario, contrasena, saldo);//Cambiamos contraseña por contrasena para evitar errores 01-12-26
 		boolean control = false;
 
 		do {
