@@ -67,5 +67,49 @@ public class Padel {
 	public String allInf() {
 		return "Padel \nUsuario=" + usuario + "\nSaldo=" + saldo + "\nTotal= " + total;
 	}
+	// ================= MÉTODOS DE LECTURA =================
+	private static final BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in));
+
+	// Lee un texto
+	public static String leerString(String mensaje) throws IOException {
+		System.out.println(mensaje);
+		return entrada.readLine();
+	}
+
+	// Lee un entero, repite hasta que sea válido
+	public static int leerEntero(String mensaje) throws IOException {
+		while (true) {
+			try {
+				System.out.println(mensaje);
+				return Integer.parseInt(entrada.readLine());
+			} catch (NumberFormatException e) {
+				System.out.println("Opción No Valida");
+			}
+		}
+	}
+
+	// Lee un entero entre min y max (ambos incluidos)
+	public static int leerEntero(String mensaje, int min, int max) throws IOException {
+		int valor;
+		do {
+			valor = leerEntero(mensaje);
+			if (valor < min || valor > max) {
+				System.out.println("Opción No Valida");
+			}
+		} while (valor < min || valor > max);
+		return valor;
+	}
+
+	// Lee un float, repite hasta que sea válido
+	public static float leerFloat(String mensaje) throws IOException {
+		while (true) {
+			try {
+				System.out.println(mensaje);
+				return Float.parseFloat(entrada.readLine());
+			} catch (NumberFormatException e) {
+				System.out.println("Opción No Valida");
+			}
+		}
+	}
 
 }
