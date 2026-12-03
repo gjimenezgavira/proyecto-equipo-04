@@ -1,66 +1,329 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
-        <link rel="stylesheet" href="styles.css">
-
-    <title>trabajoentorno</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Proyecto Entornos de Desarrollo - Tienda de Pádel Java</title>
 </head>
+
 <body>
+
     <header>
         <div class="titulo">
-
-            <img src="/home/antonio/Actividad 01/entornotrabajo/renderizado-3d-de-pelota-de-fútbol-mapa-mundial.webp">
+            <img src="img/pala-de-padel.webp" alt="Pala de pádel">
             <div class="titulo2">
-                <h1>Proyecto Entornos De Desarrollo</h1>
-
-
-
+                <h1>Proyecto Entornos de Desarrollo</h1>
+                <p class="subtitulo">Presentación del proyecto y código Java de la tienda de pádel</p>
             </div>
-
         </div>
+
+        <nav class="menu-nav" aria-label="Navegación del proyecto">
+            <a href="#proyecto">Proyecto</a>
+            <a href="#funcionamiento">¿Para qué sirve?</a>
+            <a href="#codigo">Código Java</a>
+            <a href="#equipo">Equipo</a>
+        </nav>
     </header>
-<main>
-    <section class="explcacion">
-        <h2>¿En que consiste el proyecto? </h2>
-        <p>  Nuestro proyecto consiste en mejorar un programa Java
-                antiguo mediante tecnicas de refactorizacion.
-                El objetivo es conseguir un codigo mas limpio,
-                organizado y facil de entender, manteniendo
-                su funcionamiento original </p>
-                
-    </section>
-    <section class="objetivos">
-        <h2>Mejoras Realizadas</h2>
-        <div class="Tatjetas">
-            <article class="tarjeta">
-                  <h3>Primera Mejora</h3>
-                    <p>aaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
 
+    <main>
 
-            </article>
-            <article class="tarjeta">
-                <h3>Segunda Mejora</h3>
-                    <p>aaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
+        <section id="proyecto" class="explicacion">
+            <h2>¿En qué consiste el proyecto?</h2>
+            <p>
+                Nuestro proyecto consiste en desarrollar y presentar un programa en
+                <strong>Java</strong> que simula una tienda online de pádel por consola,
+                trabajando en equipo con <strong>Git y GitHub</strong> para la asignatura de
+                <strong>Entornos de Desarrollo</strong>.
+            </p>
+            <p>
+                En la aplicación, el usuario puede crear una cuenta (con una bonificación inicial de
+                20 € de saldo), iniciar sesión, añadir más saldo, consultar un catálogo de productos
+                de pádel y realizar compras.
+            </p>
+        </section>
 
+        <section id="funcionamiento" class="funcionamiento">
+            <h2>¿Para qué sirve el programa y cómo funciona?</h2>
+            <p>
+                El programa sirve como simulación de una tienda de artículos de pádel gestionada
+                mediante saldo virtual en consola. Permite practicar el control de flujo con menús,
+                la lectura de datos por teclado con <code>BufferedReader</code> y la organización del
+                código en dos clases Java.
+            </p>
 
-            </article>
-        </div>
-    </section>
-<section class="equipo">
+            <div class="clases-grid">
+                <article class="clase-card">
+                    <h3>Clase <code>Padel</code> (Modelo y saldo)</h3>
+                    <p>
+                        Representa la cuenta y el estado de la tienda del usuario. Guarda los atributos
+                        privados <code>usuario</code>, <code>contraseña</code>, <code>saldo</code> y
+                        <code>total</code>, junto con sus <em>getters</em>, <em>setters</em>,
+                        <code>addSaldo()</code>, <code>removeSaldo()</code> y <code>allInf()</code>.
+                        Al crear una cuenta con el constructor parametrizado suma automáticamente
+                        <strong>+20</strong> al saldo inicial.
+                    </p>
+                </article>
+
+                <article class="clase-card">
+                    <h3>Clase <code>MainCódigoNormal</code> (Menús y compra)</h3>
+                    <p>
+                        Contiene el método <code>main</code> y controla toda la interacción por
+                        consola: registro de usuario y contraseña, acceso al menú de añadir saldo o
+                        comprar, selección de productos del catálogo (Pala Bullpadel 120 €, Bote 3
+                        pelotas 6 €, Zapatillas Asics 85 €) y tramitación del pago.
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <section id="codigo" class="codigo-seccion">
+            <h2>Código Java del proyecto</h2>
+            <p>
+                A continuación mostramos el código Java (perteneciente al paquete
+                <code>ENT_Codigo</code>) que hemos desarrollado para el proyecto.
+            </p>
+
+            <h3>1. <code>MainCódigoNormal.java</code></h3>
+            <pre><code>package ENT_Codigo;
+
+//MAIN CÓDIGO NORMAL
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+public class MainCódigoNormal {
+	public static void main(String[] args) throws NumberFormatException, IOException {
+		BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in));
+		int opcion = 0;
+		int total = 0;
+		float saldo = 0;
+		String usuario = ("");
+		String contraseña = ("");
+		Padel c1 = new Padel(usuario, contraseña, saldo);
+		boolean control = false;
+
+		do {
+			System.out.println("===================");
+			System.out.println("1. Crear cuenta");
+			System.out.println("2. Iniciar Sesión");
+			System.out.println("===================");
+			System.out.println("Eligé una opción:");
+
+			do {
+				try {
+					opcion = Integer.parseInt(entrada.readLine());
+					control = true;
+				} catch (NumberFormatException e) {
+					System.out.println("Opción No Valida");
+					control = false;
+				}
+			} while (opcion == 1 || opcion == 2 || !control);
+
+			if (opcion == 2 && usuario == ("")) {
+				System.out.println("Tienes Que Crear Una Cuenta Antes");
+			}
+
+			switch (opcion) {
+			case 1:
+				System.out.println("Introduce El Usuario:");
+				do {
+					try {
+						usuario = entrada.readLine();
+						control = true;
+					} catch (NumberFormatException e) {
+						System.out.println("Opción No Valida");
+						control = false;
+					}
+				} while (opcion == 1 || opcion == 2 || !control);
+				c1.setUsuario(usuario);
+				do {
+					try {
+				System.out.println("Introduce La Contraseña:");
+				contraseña = entrada.readLine();
+				control = true;
+			} catch (NumberFormatException e) {
+				System.out.println("Opción No Valida");
+				control = false;
+			}
+				c1.setContraseña(contraseña);
+				System.out.println("Introduce el saldo Actual(+20 Por Registro):");
+				saldo = Float.parseFloat(entrada.readLine());
+				c1.addSaldo(saldo);
+				break;
+
+			case 2:
+				System.out.println("===================");
+				System.out.println("1. Añadir Saldo");
+				System.out.println("2. Comprar");
+				System.out.println("==================");
+				System.out.println("Eligé una opción:");
+				opcion = Integer.parseInt(entrada.readLine());
+
+				switch (opcion) {
+				case 1:
+					System.out.println("Introduce El Saldo A Añadir:");
+					saldo = Float.parseFloat(entrada.readLine());
+					c1.addSaldo(saldo);
+					break;
+				case 2:
+					do {
+						System.out.println("====== CATÁLOGO =======");
+						System.out.println("1. Pala Bullpadel 120€");
+						System.out.println("2. Bote 3 Pelotas 6€");
+						System.out.println("3. Zapatillas Asics 85€");
+						System.out.println("=======================");
+						System.out.println("Eligé una opción:");
+						opcion = Integer.parseInt(entrada.readLine());
+						if (opcion == 1) {
+							total += 120;
+						} else if (opcion == 2) {
+							total += 6;
+						} else if (opcion == 3) {
+							total += 85;
+						}
+						if (total > 150) {
+							total /= 20;
+						}
+						System.out.println("Desea Seguir Comprando Pulse 1 (0. No):");
+						opcion = Integer.parseInt(entrada.readLine());
+					} while (opcion == 1 || !control);
+
+					System.out.println("===== Menú =====");
+					System.out.println("1. Realizar Compra");
+					System.out.println("2. Salir");
+					System.out.println("================");
+					opcion = Integer.parseInt(entrada.readLine());
+
+					switch (opcion) {
+					case 1:
+						System.out.println("Total: " + total);
+						System.out.println("Saldo: " + saldo);
+						System.out.println("Introduce La Cantidad A Desembolsar");
+						saldo = Float.parseFloat(entrada.readLine());
+						if (saldo == total) {
+							System.out.println("Compra Realizada");
+							saldo -= total;
+							c1.setSaldo(saldo);
+						} else {
+							System.out.println("Total: " + total);
+							System.out.println("Saldo: " + saldo);
+							System.out.println("Añade Saldo O Introduce La Cantidad Adecuada");
+							saldo = Float.parseFloat(entrada.readLine());
+							c1.setSaldo(saldo);
+						}
+						break;
+					case 2:
+						System.out.println("Hasta La Proxima");
+						break;
+					}
+				}
+				break;
+			}
+			if (opcion != 2)
+				System.out.println("0. Si Desea Seguir Comprando (1. Salir)");
+			opcion = Integer.parseInt(entrada.readLine());
+		} while (opcion == 1 || !control);
+		System.out.println("Hasta La Proxima");
+	}
+
+}</code></pre>
+
+            <h3>2. <code>Padel.java</code></h3>
+            <pre><code>package ENT_Codigo;
+
+//CODIGO NORMAL
+/*UNA TIENDA ONLINE SOBRE PADEL EN LA QUE REALIZAS LAS COMPRAS MEDIANTE SALDO
+ *Y PUEDES CREAR CUENTA E INICIAR SESION (+20€ POR REGISTRARSE)
+ *RECIBIR DESCUENTOS POR PRECIO DE COMPRA
+ */
+public class Padel {
+	private String usuario;
+	private String contraseña;
+	private float saldo;
+	private int total;
+
+	public Padel() {
+		this.usuario = ("");
+		this.contraseña = ("");
+		this.saldo = 0;
+		this.total = 0;
+	}
+
+	public Padel(String usuario, String contraseña, float saldo) {
+		this.usuario = usuario;
+		this.contraseña = contraseña;
+		this.saldo = saldo + 20;
+	}
+
+	public void removeSaldo(float saldo) {
+		this.saldo -= saldo;
+	}
+
+	public void addSaldo(float saldo) {
+		this.saldo += saldo;
+	}
+
+	public String getUsuario() {
+		return usuario;
+	}
+
+	public void setUsuario(String usuario) {
+		this.usuario = usuario;
+	}
+
+	public String getContraseña() {
+		return contraseña;
+	}
+
+	public void setContraseña(String contraseña) {
+		this.contraseña = contraseña;
+	}
+
+	public float getSaldo() {
+		return saldo;
+	}
+
+	public void setSaldo(float saldo) {
+		this.saldo = saldo;
+	}
+
+	public int getTotal() {
+		return total;
+	}
+
+	public void setTotal(int total) {
+		this.total = total;
+	}
+
+	public String allInf() {
+		return "Padel \nUsuario=" + usuario + "\nSaldo=" + saldo + "\nTotal= " + total;
+	}
+
+}</code></pre>
+        </section>
+
+        <section id="equipo" class="equipo">
             <h2>Nuestro equipo</h2>
-            <p>Este proyecto se ha desarrollado colaborando
-            mediante Git y GitHub.</p>
-
+            <p>
+                Este proyecto se ha desarrollado de forma colaborativa utilizando
+                <strong>GitHub</strong> para controlar versiones, revisar cambios y repartir tareas:
+            </p>
             <ul>
-                <li>Gonzalo - Loder de Git</li>
-                <li>Aimar - Refactorizacion Java</li>
-                <li>Antonio Jose - Desarrollo Web</li>
-                <li>Gonzalo Hidalgo - Pruebas y Documentacion</li>
+                <li><strong>Gonzalo</strong> - Líder de Git</li>
+                <li><strong>Aimar</strong> - Refactorización Java</li>
+                <li><strong>Antonio José</strong> - Desarrollo Web</li>
+                <li><strong>Gonzalo Hidalgo</strong> - Pruebas y Documentación</li>
             </ul>
-    </section>
-</main>
+        </section>
 
-    
+    </main>
+
+    <footer>
+        <p>Proyecto de Entornos de Desarrollo - 2026</p>
+    </footer>
+
 </body>
+
 </html>
