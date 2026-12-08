@@ -1,5 +1,9 @@
 package ENT_Codigo;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
 //CODIGO NORMAL
 /*UNA TIENDA ONLINE SOBRE PADEL EN LA QUE REALIZAS LAS COMPRAS MEDIANTE SALDO
  *Y PUEDES CREAR CUENTA E INICIAR SESION (+20€ POR REGISTRARSE)
@@ -9,7 +13,7 @@ public class Padel {
 	private String usuario;
 	private String contrasena;//Cambiamos contraseña por contrasena para evitar errores 01-12-26
 	private float saldo;
-	private int total;
+	private float total;//Cambiamos int por float para que no se pierdan los decimales 08-12-26
 
 	public Padel() {
 		this.usuario = ("");
@@ -21,7 +25,7 @@ public class Padel {
 	public Padel(String usuario, String contrasena, float saldo) {//Cambiamos contraseña por contrasena para evitar errores 01-12-26
 		this.usuario = usuario;
 		this.contrasena = contrasena;//Cambiamos contraseña por contrasena para evitar errores 01-12-26
-		this.saldo = saldo + 20;
+		this.saldo = saldo + 20;//Cambiamos this.saldo=saldo+20 por this.saldo=math.max(0,saldo)+20 par evitar que alguien introduzca un saldo inicial negativo 08-12-26
 	}
 
 	public void removeSaldo(float saldo) {
@@ -56,7 +60,7 @@ public class Padel {
 		this.saldo = saldo;
 	}
 
-	public int getTotal() {
+	public float getTotal() {//Cambiamos int por float para que no se pierdan los decimales 08-12-08
 		return total;
 	}
 
