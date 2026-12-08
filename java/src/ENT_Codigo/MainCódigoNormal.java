@@ -7,11 +7,13 @@ public class MainCódigoNormal {
 	public static void main(String[] args) throws IOException {
 		int opcion = 0;
 		int seguir = 0;
-		int total = 0;
+		float total = 0;// Corregido 08-12-26: cambiado de int a float para no perder decimales en los
+						// descuentos
 		float saldo = 0;
 		String usuario = "";
-		String contrasena = "";//Cambiamos contraseña por contrasena para evitar errores 01-12-26
-		Padel cuentaPadel = new Padel(usuario, contrasena, saldo);
+		String contrasena = "";// Cambiamos contraseña por contrasena para evitar errores 01-12-26
+		Padel cuentaPadel = null;// Corregido 08-12-26: no creamos la cuenta hasta que el usuario se registre
+									// (evita sumar +20€ antes de tiempo)
 
 		do {
 			System.out.println("===================");
@@ -20,76 +22,114 @@ public class MainCódigoNormal {
 			System.out.println("===================");
 			opcion = Padel.leerEntero("Eligé una opción:", 1, 2);
 
-			if (opcion == 2 && usuario.isEmpty()) {
+			if (opcion == 2 && cuentaPadel == null) {// Corregido 08-12-26: comprobamos si la cuenta ya fue creada
 				System.out.println("Tienes Que Crear Una Cuenta Antes");
 			} else if (opcion == 1) {
 				usuario = Padel.leerString("Introduce El Usuario:");
-				cuentaPadel.setUsuario(usuario);
-
 				contrasena = Padel.leerString("Introduce La Contraseña:");
-				cuentaPadel.setContrasena(contrasena);
+				saldo = Padel.leerFloat("Introduce el saldo inicial (+20€ de regalo por registro):");
 
-				saldo = Padel.leerFloat("Introduce el saldo Actual(+20 Por Registro):");
-				cuentaPadel.addSaldo(saldo);
+				// Corregido 08-12-26: instanciamos la cuenta aquí para aplicar el bono de +20€
+				// una sola vez al registrarse
+				cuentaPadel = new Padel(usuario, contrasena, saldo);
+				System.out.println("Cuenta creada. Saldo actual: " + cuentaPadel.getSaldo() + "€");
 			} else {
-				System.out.println("===================");
-				System.out.println("1. Añadir Saldo");
-				System.out.println("2. Comprar");
-				System.out.println("==================");
-				opcion = Padel.leerEntero("Eligé una opción:", 1, 2);
+				// Corregido 08-12-26: pedimos y validamos usuario y contraseña al iniciar
+				// sesión
+				String loginUsuario = Padel.leerString("Introduce El Usuario:");
+				String loginContrasena = Padel.leerString("Introduce La Contraseña:");
 
-				if (opcion == 1) {
-					saldo = Padel.leerFloat("Introduce El Saldo A Añadir:");
-					cuentaPadel.addSaldo(saldo);
+				if (!loginUsuario.equals(cuentaPadel.getUsuario())
+						|| !loginContrasena.equals(cuentaPadel.getContrasena())) {
+					System.out.println("Usuario o contraseña incorrectos");
 				} else {
-					do {
-						System.out.println("====== CATÁLOGO =======");
-						System.out.println("1. Pala Bullpadel 120€");
-						System.out.println("2. Bote 3 Pelotas 6€");
-						System.out.println("3. Zapatillas Asics 85€");
-						System.out.println("=======================");
-						opcion = Padel.leerEntero("Eligé una opción:", 1, 3);
-
-						if (opcion == 1) {
-							total += 120;
-						} else if (opcion == 2) {
-							total += 6;
-						} else {
-							total += 85;
-						}
-						if (total > 150) {
-							total /= 20;
-						}
-						opcion = Padel.leerEntero("Desea Seguir Comprando Pulse 1 (0. No):", 0, 1);
-					} while (opcion == 1);
-
-					System.out.println("===== Menú =====");
-					System.out.println("1. Realizar Compra");
-					System.out.println("2. Salir");
-					System.out.println("================");
+					System.out.println("===================");
+					System.out.println("1. Añadir Saldo");
+					System.out.println("2. Comprar");
+					System.out.println("==================");
 					opcion = Padel.leerEntero("Eligé una opción:", 1, 2);
 
 					if (opcion == 1) {
-						System.out.println("Total: " + total);
-						System.out.println("Saldo: " + saldo);
-						saldo = Padel.leerFloat("Introduce La Cantidad A Desembolsar");
-						if (saldo == total) {
-							System.out.println("Compra Realizada");
-							saldo -= total;
-							cuentaPadel.setSaldo(saldo);
-						} else {
-							System.out.println("Total: " + total);
-							System.out.println("Saldo: " + saldo);
-							saldo = Padel.leerFloat("Añade Saldo O Introduce La Cantidad Adecuada");
-							cuentaPadel.setSaldo(saldo);
-						}
+						saldo = Padel.leerFloat("Introduce El Saldo A Añadir:");
+						cuentaPadel.addSaldo(saldo);
+						System.out.println("Saldo actualizado: " + cuentaPadel.getSaldo() + "€");// Corregido 08-12-26:
+																									// mostramos el
+																									// saldo real de
+																									// cuentaPadel
 					} else {
-						System.out.println("Hasta La Proxima");
+						total = 0;// Corregido 08-12-26: reiniciamos total al iniciar una nueva compra
+						do {
+							System.out.println("====== CATÁLOGO =======");
+							System.out.println("1. Pala Bullpadel 120€");
+							System.out.println("2. Bote 3 Pelotas 6€");
+							System.out.println("3. Zapatillas Asics 85€");
+							System.out.println("=======================");
+							opcion = Padel.leerEntero("Eligé una opción:", 1, 3);
+
+							if (opcion == 1) {
+								total += 120;
+							} else if (opcion == 2) {
+								total += 6;
+							} else {
+								total += 85;
+							}
+							opcion = Padel.leerEntero("Desea Seguir Comprando Pulse 1 (0. No):", 0, 1);
+						} while (opcion == 1);
+
+						// Corregido 08-12-26: aplicamos el descuento del 20% fuera del bucle (antes
+						// dividía entre 20 dentro del bucle)
+						if (total > 150) {
+							total *= 0.80f;
+							System.out.println("¡Descuento del 20% aplicado por compra superior a 150€!");
+						}
+						cuentaPadel.setTotal(total);// Corregido 08-12-26: guardamos el total en el objeto cuentaPadel
+
+						System.out.println("===== Menú =====");
+						System.out.println("1. Realizar Compra");
+						System.out.println("2. Salir");
+						System.out.println("================");
+						opcion = Padel.leerEntero("Eligé una opción:", 1, 2);
+
+						if (opcion == 1) {
+							System.out.println("Total: " + total + "€");
+							System.out.println("Saldo: " + cuentaPadel.getSaldo() + "€");// Corregido 08-12-26:
+																							// consultamos el saldo real
+																							// del objeto
+
+							// Corregido 08-12-26: lógica de pago corregida; comprobamos si hay saldo
+							// suficiente y permitimos recargar si falta
+							while (cuentaPadel.getSaldo() < total) {
+								System.out.println(
+										"Saldo insuficiente. Te faltan " + (total - cuentaPadel.getSaldo()) + "€");
+								int recargar = Padel.leerEntero("¿Desea añadir saldo? (1. Sí / 0. Cancelar compra):", 0,
+										1);
+								if (recargar == 0) {
+									break;
+								}
+								float extra = Padel.leerFloat("Introduce El Saldo A Añadir:");
+								cuentaPadel.addSaldo(extra);
+								System.out.println("Saldo actualizado: " + cuentaPadel.getSaldo() + "€");
+							}
+
+							if (cuentaPadel.getSaldo() >= total) {
+								cuentaPadel.removeSaldo(total);
+								System.out.println("Compra Realizada. Saldo restante: " + cuentaPadel.getSaldo() + "€");
+								total = 0;
+								cuentaPadel.setTotal(total);
+							} else {
+								System.out.println("Compra cancelada por saldo insuficiente");
+							}
+						} else {
+							total = 0;// Corregido 08-12-26: reiniciamos total si se cancela la compra
+							System.out.println("Compra cancelada");
+						}
 					}
 				}
 			}
 
-			seguir = Padel.leerEntero("0. Si Desea Seguir Comprando (1. Salir)", 0, 1);
+			seguir = Padel.leerEntero("0. Volver al menú principal (1. Salir)", 0, 1);// Corregido 08-12-26: mensaje
+																						// acorde al flujo del menú
+																						// principal
 		} while (seguir == 0);
 		System.out.println("Hasta La Proxima");
 	}
