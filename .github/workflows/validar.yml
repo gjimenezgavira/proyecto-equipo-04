@@ -1,12 +1,14 @@
 name: Validar Java
-on: [push]
+on:
+  push:
+    branches: [main, java]
 jobs:
- compilar:
- runs-on: ubuntu-latest
- steps:
- - uses: actions/checkout@v4
- - uses: actions/setup-java@v4
- with:
- distribution: 'temurin'
- java-version: '17'
- - run: javac java/src/ENT_Codigo/MainCódigoNormal.java
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - run: javac java/src/ENT_Codigo/MainCódigoNormal.java
