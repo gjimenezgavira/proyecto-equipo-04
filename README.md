@@ -36,7 +36,8 @@ En Eclipse: **File → Import → General → Existing Projects into Workspace**
 
 ## Evidencia del trabajo en equipo (Git Log)
 
-a64032d (HEAD -> java, origin/java) Terminar refactorización: constantes, Javadoc y correcciones finales
+33aed01 (HEAD -> java, origin/java) Codigo final
+a64032d Terminar refactorización: constantes, Javadoc y correcciones finales
 d4a230e (origin/main, origin/HEAD, main) Quitar carpeta java de main (el código vive en la rama java)
 46e1f87 Merge pull request #6 from gjimenezgavira/java
 0229083 Quitar module-info.java
@@ -58,6 +59,9 @@ fb45dce Delete java directory
 7c6ca19 Merge pull request #1 from gjimenezgavira/java
 dd3836e subida de codigo original en la carpeta java ya creada
 304436c chore: eliminar carpeta java de main
+76257bd subida de codigo original
+73734ad feat: subida inicial del codigo original
+
 76257bd subida de codigo original
 73734ad feat: subida inicial del codigo original
 
