@@ -7,9 +7,9 @@ según el precio de la compra. El código se ha refactorizado para que sea más 
 ## Integrantes del equipo
 
 * **Gonzalo Jiménez Gavira** - Líder de Git
-* **Gonzalo Hidalgo** - Refactorización Java
+* **Gonzalo Hidalgo** - Informe
 * **Antonio José Perea** - Desarrollo Web
-* **Aimar Montero** - Pruebas y Documentación
+* **Aimar Montero** - Código Original
 
 ## Cómo abrir el proyecto en Eclipse
 
