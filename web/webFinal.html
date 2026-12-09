@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Proyecto de Entornos de Desarrollo: tienda online de pádel en Java, refactorización y trabajo en equipo con Git y GitHub.">
+    <title>Proyecto Equipo 04 · Tienda de Pádel en Java</title>
+    <link rel="icon" href="imgs/pala.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="titulo">
+            <img src="imgs/pala.svg" alt="Logotipo: pala de pádel" width="90" height="90">
+            <div class="titulo2">
+                <h1>Proyecto Entornos de Desarrollo</h1>
+                <p class="subtitulo">Tienda de pádel en Java · Refactorización · Git y GitHub · Equipo 04</p>
+            </div>
+        </div>
+        <nav class="menu-nav" aria-label="Navegación del proyecto">
+            <a href="#proyecto">Proyecto</a>
+            <a href="#funcionamiento">Cómo funciona</a>
+            <a href="#consola">En ejecución</a>
+            <a href="#codigo">Código y refactorización</a>
+            <a href="#git">Trabajo con Git</a>
+            <a href="#equipo">Equipo</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="proyecto">
+            <h2>¿En qué consiste el proyecto?</h2>
+            <p>
+                Es un programa en <strong>Java</strong> que simula una <strong>tienda online de pádel</strong> por
+                consola, desarrollado en equipo para el módulo de <strong>Entornos de Desarrollo</strong>. El objetivo
+                es doble: colaborar con <strong>Git y GitHub</strong> desde la terminal y <strong>refactorizar</strong>
+                un código antiguo para que sea más limpio y fácil de entender.
+            </p>
+            <ul class="datos">
+                <li><strong>2</strong> clases Java</li>
+                <li><strong>3</strong> mejoras: Rename, Extract Constant y Extract Method</li>
+                <li><strong>3</strong> ramas en GitHub: main, java y pagina-web</li>
+                <li><strong>4</strong> integrantes</li>
+            </ul>
+        </section>
+
+        <section id="funcionamiento">
+            <h2>¿Qué hace el programa?</h2>
+            <p>Todas las compras se pagan con <strong>saldo virtual</strong>. El usuario recorre este flujo:</p>
+            <ol class="pasos">
+                <li><strong>Crear cuenta.</strong> Elige usuario, contraseña y saldo inicial. Recibe <strong>+20 €</strong> de regalo por registrarse.</li>
+                <li><strong>Iniciar sesión.</strong> Comprueba usuario y contraseña.</li>
+                <li><strong>Añadir saldo</strong> o <strong>comprar</strong> productos del catálogo.</li>
+                <li><strong>Pagar.</strong> Si el total supera <strong>150 €</strong> se aplica un <strong>20 % de descuento</strong>. Si falta saldo, se puede recargar o cancelar.</li>
+            </ol>
+
+            <h3>Catálogo de la tienda</h3>
+            <div class="catalogo">
+                <figure>
+                    <img src="imgs/pala.svg" alt="Pala de pádel" width="120" height="120" loading="lazy">
+                    <figcaption><strong>Pala Bullpadel</strong><span>120 €</span></figcaption>
+                </figure>
+                <figure>
+                    <img src="imgs/pelotas.svg" alt="Tres pelotas de pádel" width="120" height="120" loading="lazy">
+                    <figcaption><strong>Bote 3 pelotas</strong><span>6 €</span></figcaption>
+                </figure>
+                <figure>
+                    <img src="imgs/zapatillas.svg" alt="Zapatillas deportivas" width="120" height="120" loading="lazy">
+                    <figcaption><strong>Zapatillas Asics</strong><span>85 €</span></figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="consola">
+            <h2>El programa en ejecución</h2>
+            <p>Capturas reales de la salida del programa por consola.</p>
+            <div class="capturas">
+                <figure>
+                    <img src="imgs/consola-menu.png" alt="Menú principal y registro de una cuenta en la consola" loading="lazy">
+                    <figcaption>Menú principal y creación de cuenta</figcaption>
+                </figure>
+                <figure>
+                    <img src="imgs/consola-compra.png" alt="Catálogo, descuento del 20 % y compra realizada en la consola" loading="lazy">
+                    <figcaption>Catálogo, descuento y pago</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="codigo">
+            <h2>Código Java y refactorización</h2>
+            <p>
+                El código está en el paquete <code>ENT_Codigo</code> y se reparte en dos clases. Puedes verlo completo
+                en la <a href="https://github.com/gjimenezgavira/proyecto-equipo-04/tree/java">rama <code>java</code> del repositorio</a>.
+            </p>
+            <div class="clases-grid">
+                <article class="clase-card">
+                    <h3><code>Padel</code> · la cuenta</h3>
+                    <p>
+                        Guarda <code>usuario</code>, <code>contrasena</code>, <code>saldo</code> y <code>total</code>,
+                        con sus <em>getters</em> y <em>setters</em>, <code>addSaldo()</code>, <code>removeSaldo()</code>
+                        y los métodos de lectura validada <code>leerString()</code>, <code>leerEntero()</code> y
+                        <code>leerFloat()</code>.
+                    </p>
+                </article>
+                <article class="clase-card">
+                    <h3><code>MainCódigoNormal</code> · menús y compra</h3>
+                    <p>
+                        Contiene el <code>main</code>: registro e inicio de sesión, menú de saldo y compra, catálogo,
+                        descuento y pago.
+                    </p>
+                </article>
+            </div>
+
+            <h3>Las tres mejoras aplicadas (Antes y Después)</h3>
+            <div class="comparar">
+                <div>
+                    <h4>Rename</h4>
+                    <pre><code>// Antes
+String contraseña = "";
+Padel c1 = new Padel(...);
+
+// Después
+String contrasena = "";
+Padel cuentaPadel = null;</code></pre>
+                </div>
+                <div>
+                    <h4>Extract Constant</h4>
+                    <pre><code>// Antes
+total += 120;
+if (total > 150) { ... }
+
+// Después
+total += PRECIO_PALA;
+if (total > UMBRAL_DESCUENTO) { ... }</code></pre>
+                </div>
+                <div>
+                    <h4>Extract Method</h4>
+                    <pre><code>// Antes: 11 bloques do/try/catch
+do { try { ... } catch ... } while (...);
+
+// Después: una línea
+saldo = Padel.leerFloat("Saldo:");</code></pre>
+                </div>
+            </div>
+            <p>
+                Además se eliminó código duplicado, se corrigió la lógica del descuento, del pago y del inicio de
+                sesión, y se documentaron las clases con <strong>Javadoc</strong>.
+            </p>
+        </section>
+
+        <section id="git">
+            <h2>Trabajo en equipo con Git y GitHub</h2>
+            <p>Todo el equipo trabaja sobre <strong>un único repositorio</strong> y sube sus cambios desde la terminal:</p>
+            <ul>
+                <li><code>main</code>: rama principal, solo documentación.</li>
+                <li><code>java</code>: el código del programa.</li>
+                <li><code>pagina-web</code>: esta página web.</li>
+            </ul>
+            <pre><code>git add .
+git commit -m "mensaje descriptivo"
+git pull origin pagina-web
+git push origin pagina-web</code></pre>
+            <figure class="captura-git">
+                <img src="imgs/git-log.png" alt="Terminal con el historial de commits de la rama java" loading="lazy">
+                <figcaption>Historial de commits de la rama <code>java</code></figcaption>
+            </figure>
+        </section>
+
+        <section id="equipo" class="equipo">
+            <h2>Nuestro equipo</h2>
+            <ul class="roles">
+                <li><strong>Gonzalo Jiménez</strong><span>Líder de Git</span></li>
+                <li><strong>Aimar Montero</strong><span>Refactorización Java</span></li>
+                <li><strong>Antonio José Perea</strong><span>Desarrollo Web</span></li>
+                <li><strong>Gonzalo Hidalgo</strong><span>Pruebas y Documentación</span></li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Proyecto de Entornos de Desarrollo · Equipo 04 · 2026</p>
+        <p><a href="https://github.com/gjimenezgavira/proyecto-equipo-04">Repositorio en GitHub</a></p>
+    </footer>
+
+</body>
+
+</html>
