@@ -3,7 +3,35 @@ package ENT_Codigo;
 //MAIN CÓDIGO NORMAL
 import java.io.IOException;
 
+/**
+ * Programa principal de la tienda online de pádel.
+ * <p>
+ * Muestra un menú por consola para crear una cuenta, iniciar sesión, añadir saldo y comprar
+ * productos del catálogo. Si el total de la compra supera el umbral de descuento se aplica
+ * un descuento del 20 %.
+ *
+ * @author Equipo 04
+ */
 public class MainCódigoNormal {
+	// Extract Constant 09-12-26: precios y descuento escritos como números sueltos pasan a constantes
+	/** Precio en euros de la pala Bullpadel. */
+	private static final int PRECIO_PALA = 120;
+	/** Precio en euros del bote de 3 pelotas. */
+	private static final int PRECIO_BOTE_PELOTAS = 6;
+	/** Precio en euros de las zapatillas Asics. */
+	private static final int PRECIO_ZAPATILLAS = 85;
+	/** Total en euros a partir del cual se aplica el descuento. */
+	private static final int UMBRAL_DESCUENTO = 150;
+	/** Factor por el que se multiplica el total para aplicar un 20 % de descuento. */
+	private static final float FACTOR_DESCUENTO = 0.80f;
+
+	/**
+	 * Ejecuta el programa: bucle del menú principal (crear cuenta, iniciar sesión,
+	 * añadir saldo y comprar).
+	 *
+	 * @param args argumentos de la línea de comandos (no se usan)
+	 * @throws IOException si falla la lectura del teclado
+	 */
 	public static void main(String[] args) throws IOException {
 		int opcion = 0;
 		int seguir = 0;
@@ -67,19 +95,19 @@ public class MainCódigoNormal {
 							opcion = Padel.leerEntero("Eligé una opción:", 1, 3);
 
 							if (opcion == 1) {
-								total += 120;
+								total += PRECIO_PALA;
 							} else if (opcion == 2) {
-								total += 6;
+								total += PRECIO_BOTE_PELOTAS;
 							} else {
-								total += 85;
+								total += PRECIO_ZAPATILLAS;
 							}
 							opcion = Padel.leerEntero("Desea Seguir Comprando Pulse 1 (0. No):", 0, 1);
 						} while (opcion == 1);
 
 						// Corregido 08-12-26: aplicamos el descuento del 20% fuera del bucle (antes
 						// dividía entre 20 dentro del bucle)
-						if (total > 150) {
-							total *= 0.80f;
+						if (total > UMBRAL_DESCUENTO) {
+							total *= FACTOR_DESCUENTO;
 							System.out.println("¡Descuento del 20% aplicado por compra superior a 150€!");
 						}
 						cuentaPadel.setTotal(total);// Corregido 08-12-26: guardamos el total en el objeto cuentaPadel
