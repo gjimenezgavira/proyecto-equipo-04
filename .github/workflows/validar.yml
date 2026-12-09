@@ -9,4 +9,4 @@ jobs:
  with:
  distribution: 'temurin'
  java-version: '17'
-    - run: javac java/src/ENT_Codigo/MainCódigoNormal.java
+    - run: javac java/src/ENT_Codigo/*.java
