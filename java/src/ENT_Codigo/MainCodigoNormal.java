@@ -1,6 +1,6 @@
 package ENT_Codigo;
 
-//MAIN CÓDIGO NORMAL
+//MAIN CODIGO NORMAL
 import java.io.IOException;
 
 /**
