@@ -12,7 +12,7 @@ import java.io.IOException;
  *
  * @author Equipo 04
  */
-public class MainCódigoNormal {
+public class MainCodigoNormal {
 	// Extract Constant 09-12-26: precios y descuento escritos como números sueltos pasan a constantes
 	/** Precio en euros de la pala Bullpadel. */
 	private static final int PRECIO_PALA = 120;
